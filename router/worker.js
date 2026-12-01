@@ -115,9 +115,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     
-    // Master Pages URLs
-    const brtPages = "https://brt-23f.pages.dev"; 
-    const turboSantaPages = "https://turbosanta-app.pages.dev"; 
+    // Master Pages URL
+    const brtPages = "https://brt-23f.pages.dev";
 
     // Extract the subdomain early 
     const subdomain = url.hostname.split('.')[0].toLowerCase(); 
@@ -150,67 +149,6 @@ export default {
       }
 
       return Response.redirect(activeDonateUrl, 302);
-    }
-
-    // -------------------------------------------
-    // Route 1: Partner Report & API Proxy
-    // -------------------------------------------
-    if (subdomain === 'partner-report' || subdomain === 'partner_report') {
-      const path = url.pathname;
-      
-      if (path === '/api' || path.startsWith('/api')) {
-        const scriptUrl = new URL("https://script.google.com/macros/s/AKfycbwyAk3IScj--iNDQUn0ddk5wUH99Gfh6kPnCGmxgHhb4dIOoPRGaRwGT1lD-E9jf8dv/exec");
-        
-        for (const [key, value] of url.searchParams.entries()) {
-          scriptUrl.searchParams.set(key, value);
-        }
-
-        try {
-          const apiRes = await fetch(scriptUrl.toString());
-          const dataText = await apiRes.text();
-          
-          return new Response(dataText, {
-            status: apiRes.status,
-            headers: {
-              'Content-Type': 'application/json;charset=UTF-8',
-              'Access-Control-Allow-Origin': '*',
-              'Cache-Control': 'no-store'
-            }
-          });
-        } catch (err) {
-          return new Response(JSON.stringify({ error: err.message }), {
-            status: 500,
-            headers: { 
-              'Content-Type': 'application/json;charset=UTF-8', 
-              'Access-Control-Allow-Origin': '*' 
-            }
-          });
-        }
-      }
-
-      const REPORT_HTML_URL = `${turboSantaPages}/partner_report.html`;
-      try {
-        const reportRes = await fetch(REPORT_HTML_URL);
-        return new Response(await reportRes.text(), {
-          headers: { 
-            'Content-Type': 'text/html;charset=UTF-8',
-            'Cache-Control': 'public, max-age=60' 
-          }
-        });
-      } catch (e) {
-        return new Response('Error loading partner report.', { status: 500 });
-      }
-    }
-
-    // -------------------------------------------
-    // Route 1.5: Santa Site (Custom BRT Santa Page)
-    // -------------------------------------------
-    if (url.hostname === "santa.beverleyroundtable.co.uk") {
-      const path = url.pathname;
-      if (path === "/" || path === "") {
-        return fetch(`${brtPages}/site/santa`);  // ← santa.html clean URL
-      }
-      return fetch(`${brtPages}/site/santa${path}`);  // ← subpaths/assets pass through
     }
 
     // -------------------------------------------
@@ -263,73 +201,6 @@ export default {
       return fetch(`${brtPages}/site/VF${url.pathname}`);
     }
     
-    // -------------------------------------------
-    // Route 2: Project Sleigh (Turbo Santa)
-    // -------------------------------------------
-    const sleighSubdomains = ["crew", "tracker", "float", "santatracker", "driver", "lead"];
-
-    if (url.hostname.endsWith(".beverleyroundtable.co.uk") && sleighSubdomains.includes(subdomain)) {
-      const isDriver = url.searchParams.get("driver") === "1" || subdomain === "driver";
-      const explicitApi = url.searchParams.get("api");
-
-      let targetHtmlUrl = `${turboSantaPages}${url.pathname}`;
-
-      if (url.pathname === "/" || url.pathname === "") {
-        if (subdomain === "lead") targetHtmlUrl = `${turboSantaPages}/god_mode.html`;
-        else if (subdomain === "driver" || subdomain === "tracker" || subdomain === "santatracker") targetHtmlUrl = `${turboSantaPages}/tracker.html`;
-        else targetHtmlUrl = `${turboSantaPages}/${subdomain}.html`;
-      }
-
-      const targetUrlObj = new URL(targetHtmlUrl);
-      if (!targetUrlObj.searchParams.has("table")) {
-        targetUrlObj.searchParams.set("table", "beverley");
-      }
-      if (isDriver) {
-        targetUrlObj.searchParams.set("driver", "1");
-      }
-      for (const [key, val] of url.searchParams.entries()) {
-        targetUrlObj.searchParams.set(key, val);
-      }
-
-      if (explicitApi) {
-        const htmlRes = await fetch(targetUrlObj.toString());
-        const contentType = htmlRes.headers.get("content-type") || "";
-        if (!contentType.includes("text/html")) return htmlRes;
-
-        const scriptToInject = `
-          <script>
-            (function() {
-              const _originalGet = URLSearchParams.prototype.get;
-              const _originalHas = URLSearchParams.prototype.has;
-              const targetApi = ${JSON.stringify(explicitApi).replace(/</g, '\\u003c')};
-              const isDriver = ${isDriver ? 'true' : 'false'};
-
-              URLSearchParams.prototype.get = function(name) {
-                if (name === 'api') return targetApi;
-                if (name === 'driver' && isDriver) return '1';
-                return _originalGet.call(this, name);
-              };
-              URLSearchParams.prototype.has = function(name) {
-                if (name === 'api') return true;
-                if (name === 'driver' && isDriver) return true;
-                return _originalHas.call(this, name);
-              };
-            })();
-          </script>
-        `;
-
-        return new HTMLRewriter()
-          .on("head", {
-            element(el) {
-              el.prepend(scriptToInject, { html: true });
-            }
-          })
-          .transform(htmlRes);
-      }
-
-      return fetch(targetUrlObj.toString());
-    }
-
     // -------------------------------------------
     // Route 3: Area Socials Redirect
     // -------------------------------------------
