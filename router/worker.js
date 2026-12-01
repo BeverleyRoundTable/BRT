@@ -152,6 +152,16 @@ export default {
     }
 
     // -------------------------------------------
+    // Route 1.5: Legacy Santa Subdomain SEO 301 Redirect
+    // (Preserved for active Google Search Console Change of Address)
+    // -------------------------------------------
+    if (url.hostname === "santa.beverleyroundtable.co.uk") {
+      const path = url.pathname;
+      const destPath = (path === "/" || path === "" || path.toLowerCase() === "/index.html") ? "/" : path;
+      return Response.redirect(`https://beverley.roundtablesantasleigh.co.uk${destPath}${url.search}`, 301);
+    }
+
+    // -------------------------------------------
     // Route 1.6: Beraver Site
     // -------------------------------------------
     if (subdomain === "beraver") {
