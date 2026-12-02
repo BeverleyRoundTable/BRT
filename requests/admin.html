@@ -524,6 +524,7 @@ function emailTemplate(kind, a){
   const fn = firstName(a);
   const amt = gbp(a['Amount approved (GBP)'] || a['Amount requested (GBP)']);
   const org = a['Organisation'] ? (' for ' + a['Organisation']) : '';
+  const reportUrl = 'https://requests.beverleyroundtable.co.uk/report?ref=' + encodeURIComponent(ref);
   if(kind==='ack') return {
     subject: 'We\u2019ve received your funding request (' + ref + ')',
     body: 'Hi ' + fn + ',\n\nThank you for your funding request to Beverley Round Table' + org + '. We\u2019ve received it and given it the reference ' + ref + '.\n\nOur members consider requests at our monthly meeting, and we\u2019ll be in touch once yours has been looked at. If you need to add anything in the meantime, just reply to this email and quote your reference.\n\nWith best wishes,\nBeverley Round Table'
@@ -535,6 +536,10 @@ function emailTemplate(kind, a){
   if(kind==='approved') return {
     subject: 'Good news about your funding request (' + ref + ')',
     body: 'Hi ' + fn + ',\n\nI\u2019m pleased to let you know that Beverley Round Table has agreed to support your request (' + ref + ') with a grant of ' + amt + '.\n\nWe\u2019ll arrange payment to the account details you gave us \u2014 if anything has changed, just reply and let us know.\n\nWe\u2019d love to hear how it goes, and thank you for the work you do in and around Beverley.\n\nWith best wishes,\nBeverley Round Table'
+  };
+  if(kind==='reportback') return {
+    subject: 'How did it go? Share an update with Beverley Round Table (' + ref + ')',
+    body: 'Hi ' + fn + ',\n\nWe hope the ' + amt + ' grant' + org + ' has been put to great use!\n\nWhenever you\u2019re ready, we\u2019d love to hear how it went and what difference it made \u2014 it helps us celebrate local causes and show everyone who supports our events where their money goes.\n\nYou can share a quick update (and an optional photo link) here:\n' + reportUrl + '\n\nJust check your reference (' + ref + ') and enter the email address you applied with (' + (a['Email'] || 'the email you used on your application') + ').\n\nWith best wishes,\nBeverley Round Table'
   };
   if(kind==='declined') return {
     subject: 'Your Beverley Round Table funding request (' + ref + ')',
@@ -558,6 +563,7 @@ function emailPanel(a){
       <option value="ack">Acknowledge receipt</option>
       <option value="moreinfo">More information needed</option>
       <option value="approved">Approved \u2013 good news</option>
+      <option value="reportback">Request report-back (how did it go?)</option>
       <option value="declined">Declined</option>
       <option value="custom">Custom (blank)</option>
     </select>
@@ -578,6 +584,7 @@ function wireEmail(a){
   const fill = () => { const t = emailTemplate(sel.value, a); subj.value = t.subject; bodyEl.value = t.body; };
   const s = a['Status'];
   sel.value = s==='declined' ? 'declined'
+            : (s==='paid' && !a['Report']) ? 'reportback'
             : (s==='approved'||s==='paid') ? 'approved'
             : s==='screening' ? 'moreinfo'
             : s==='new' ? 'ack' : 'custom';
@@ -671,7 +678,7 @@ function reportPanel(a){
         <dt class="${dtClass}">Reported</dt><dd class="${ddClass}">${fdate(a['Reported (ISO)'])}</dd>
         <dt class="${dtClass}">Consent to share</dt><dd class="${ddClass}">${a['Publish consent'] ? '<span class="text-green-400 font-bold">Yes</span>' : '<span class="text-red-400 font-bold">Not given</span>'}</dd>
       </dl>`
-    : `<p class="text-xs text-gray-400 mb-4 leading-relaxed">No report-back yet. The beneficiary submits one at the report-back page using their reference and email. You can still publish the basics now if you'd like.</p>`;
+    : `<p class="text-xs text-gray-400 mb-4 leading-relaxed">No report-back yet. Send the <b class="text-white">Request report-back</b> email template above, or point them to <a href="https://requests.beverleyroundtable.co.uk/report?ref=${encodeURIComponent(a['Application ID'])}" target="_blank" rel="noopener" class="text-brt-gold hover:underline break-all">requests.beverleyroundtable.co.uk/report?ref=${esc(a['Application ID'])}</a>. You can still publish the basics now if you'd like.</p>`;
     
   const consentWarn = (!published && hasReport && !a['Publish consent'])
     ? `<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-3 text-xs font-bold text-red-300 mt-4 flex items-start gap-2">
