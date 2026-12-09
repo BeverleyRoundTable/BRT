@@ -90,9 +90,63 @@ caches your custom fonts for a year, drastically speeding up load times:
             background: #d99326;
         }
 
-        .hero-pattern {
-            background-image: radial-gradient(rgba(251, 175, 51, 0.1) 2px, transparent 2px);
-            background-size: 30px 30px;
+        /* Continuous Pulsing Gold Chromatic Dot-Mesh Stage */
+        #brtBodyStage {
+            position: relative;
+            isolation: isolate;
+            overflow-x: clip;
+            background-color: #1D1D1A;
+        }
+        .brt-mesh-wrap {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .brt-mesh-sticky {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #brtMeshCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            opacity: 0.94;
+        }
+        .brt-mesh-mask {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 46% 58% at 50% 48%, rgba(29,29,26,0.78) 0%, rgba(29,29,26,0.38) 58%, rgba(29,29,26,0.04) 100%),
+                linear-gradient(to bottom, rgba(29,29,26,0.4) 0%, rgba(29,29,26,0) 12%, rgba(29,29,26,0) 88%, #1D1D1A 100%);
+        }
+
+        /* Subtle Round Table Gold Laser Divider matching BeRaver */
+        @keyframes brt-pulse-travel {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .brt-electric-separator {
+            position: relative;
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.05);
+            overflow: hidden;
+            margin: 2rem 0;
+            border-radius: 2px;
+        }
+        .brt-electric-pulse {
+            position: absolute;
+            top: 0;
+            width: 24%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #d97706, #ffffff, #FBAF33, transparent);
+            box-shadow: -10px 0 20px #d97706, 10px 0 20px #FBAF33, 0 0 14px #ffffff;
+            animation: brt-pulse-travel 1.4s infinite ease-in-out;
         }
 
         .loader {
@@ -145,9 +199,17 @@ caches your custom fonts for a year, drastically speeding up load times:
         </div>
     </header>
 
-    <main class="flex-grow pt-20">
-        <section id="hero" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden hero-pattern">
-            <div class="absolute inset-0 bg-gradient-to-b from-brt-dark/80 via-brt-dark/40 to-brt-dark"></div>
+    <div id="brtBodyStage" class="relative bg-brt-dark flex-grow flex flex-col">
+        <div class="brt-mesh-wrap" aria-hidden="true">
+            <div class="brt-mesh-sticky">
+                <canvas id="brtMeshCanvas"></canvas>
+                <div class="brt-mesh-mask"></div>
+            </div>
+        </div>
+
+    <main class="flex-grow pt-20 relative z-10">
+        <section id="hero" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-transparent">
+            <div class="absolute inset-0 bg-gradient-to-b from-brt-dark/45 via-transparent to-transparent pointer-events-none"></div>
             
             <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-12 md:pb-24">
                 <span class="font-heading font-extrabold uppercase tracking-widest text-sm md:text-base text-white/70 mb-4 block">
@@ -183,7 +245,7 @@ caches your custom fonts for a year, drastically speeding up load times:
     </div>
 </div>
 
-        <section id="about" class="py-24 bg-brt-dark relative border-t border-white/5">
+        <section id="about" class="py-24 bg-transparent relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-20">
                     <h2 class="font-heading font-black text-4xl md:text-5xl uppercase text-white mb-4">Established <span class="text-brt-gold">1950</span></h2>
@@ -193,7 +255,7 @@ caches your custom fonts for a year, drastically speeding up load times:
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                    <div class="bg-white/5 rounded-3xl p-8 border border-white/10 hover:border-brt-gold/50 transition-colors duration-300 group flex flex-col">
+                    <div class="bg-[#242420]/80 backdrop-blur-md rounded-3xl p-8 border border-white/10 hover:border-brt-gold/50 transition-colors duration-300 group flex flex-col">
                         <div class="w-16 h-16 bg-brt-gold rounded-2xl flex items-center justify-center text-brt-dark mb-6 transform group-hover:scale-110 transition-transform duration-300">
                             <i class="fa-solid fa-users text-3xl"></i>
                         </div>
@@ -203,7 +265,7 @@ caches your custom fonts for a year, drastically speeding up load times:
                         </p>
                     </div>
 
-                    <div class="bg-white/5 rounded-3xl p-8 border border-white/10 hover:border-brt-gold/50 transition-colors duration-300 group flex flex-col">
+                    <div class="bg-[#242420]/80 backdrop-blur-md rounded-3xl p-8 border border-white/10 hover:border-brt-gold/50 transition-colors duration-300 group flex flex-col">
                         <div class="w-16 h-16 bg-brt-gold rounded-2xl flex items-center justify-center text-brt-dark mb-6 transform group-hover:scale-110 transition-transform duration-300">
                             <i class="fa-solid fa-bolt text-3xl"></i>
                         </div>
@@ -213,7 +275,7 @@ caches your custom fonts for a year, drastically speeding up load times:
                         </p>
                     </div>
 
-                    <div class="bg-white/5 rounded-3xl p-8 border border-white/10 hover:border-brt-gold/50 transition-colors duration-300 group flex flex-col">
+                    <div class="bg-[#242420]/80 backdrop-blur-md rounded-3xl p-8 border border-white/10 hover:border-brt-gold/50 transition-colors duration-300 group flex flex-col">
                         <div class="w-16 h-16 bg-brt-gold rounded-2xl flex items-center justify-center text-brt-dark mb-6 transform group-hover:scale-110 transition-transform duration-300">
                             <i class="fa-solid fa-sleigh text-3xl"></i>
                         </div>
@@ -247,7 +309,7 @@ caches your custom fonts for a year, drastically speeding up load times:
     </div>
 </div>
 
-        <section id="events" class="py-24 bg-[#151513] relative border-t border-white/5">
+        <section id="events" class="py-24 bg-transparent relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
                     <div>
@@ -281,7 +343,7 @@ caches your custom fonts for a year, drastically speeding up load times:
     </div>
 </div>
 
-        <section id="contact" class="py-24 bg-brt-dark relative border-t border-white/5">
+        <section id="contact" class="py-24 bg-transparent relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <h2 class="font-heading font-black text-4xl md:text-5xl uppercase text-white mb-4">Don't get <span class="text-brt-gold">FOMO</span></h2>
                 <p class="font-body text-gray-400 mb-12 text-lg max-w-2xl mx-auto">
@@ -302,52 +364,54 @@ caches your custom fonts for a year, drastically speeding up load times:
                     
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <a href="mailto:beverley247@roundtable.org.uk" 
-                           class="flex flex-col items-center justify-center p-8 bg-white/5 border border-white/10 rounded-2xl hover:bg-brt-gold/20 hover:border-brt-gold transition-all duration-300 group">
+                           class="flex flex-col items-center justify-center p-8 bg-[#242420]/80 backdrop-blur-md border border-white/10 rounded-2xl hover:bg-brt-gold/20 hover:border-brt-gold transition-all duration-300 group">
                             <i class="fa-solid fa-envelope text-4xl text-gray-400 group-hover:text-brt-gold mb-3 transition-colors duration-300"></i>
                             <span class="font-heading font-bold uppercase tracking-wide text-gray-300 group-hover:text-white transition-colors duration-300">Email</span>
                         </a>
                         
                         <a href="https://www.instagram.com/beverleyroundtable/" target="_blank" rel="noopener noreferrer" 
-                           class="flex flex-col items-center justify-center p-8 bg-white/5 border border-white/10 rounded-2xl hover:bg-[#E1306C]/20 hover:border-[#E1306C] transition-all duration-300 group">
+                           class="flex flex-col items-center justify-center p-8 bg-[#242420]/80 backdrop-blur-md border border-white/10 rounded-2xl hover:bg-[#E1306C]/20 hover:border-[#E1306C] transition-all duration-300 group">
                             <i class="fa-brands fa-instagram text-4xl text-gray-400 group-hover:text-[#E1306C] mb-3 transition-colors duration-300"></i>
                             <span class="font-heading font-bold uppercase tracking-wide text-gray-300 group-hover:text-white transition-colors duration-300">Instagram</span>
                         </a>
 
                         <a href="https://www.facebook.com/BeverleyRoundtable" target="_blank" rel="noopener noreferrer" 
-                           class="flex flex-col items-center justify-center p-8 bg-white/5 border border-white/10 rounded-2xl hover:bg-[#1877F2]/20 hover:border-[#1877F2] transition-all duration-300 group">
+                           class="flex flex-col items-center justify-center p-8 bg-[#242420]/80 backdrop-blur-md border border-white/10 rounded-2xl hover:bg-[#1877F2]/20 hover:border-[#1877F2] transition-all duration-300 group">
                             <i class="fa-brands fa-facebook-f text-4xl text-gray-400 group-hover:text-[#1877F2] mb-3 transition-colors duration-300"></i>
                             <span class="font-heading font-bold uppercase tracking-wide text-gray-300 group-hover:text-white transition-colors duration-300">Facebook</span>
                         </a>
 
                         <a href="https://www.tiktok.com/@beverleyroundtable" target="_blank" rel="noopener noreferrer" 
-                           class="flex flex-col items-center justify-center p-8 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/20 hover:border-white transition-all duration-300 group">
+                           class="flex flex-col items-center justify-center p-8 bg-[#242420]/80 backdrop-blur-md border border-white/10 rounded-2xl hover:bg-white/20 hover:border-white transition-all duration-300 group">
                             <i class="fa-brands fa-tiktok text-4xl text-gray-400 group-hover:text-white mb-3 transition-colors duration-300"></i>
                             <span class="font-heading font-bold uppercase tracking-wide text-gray-300 group-hover:text-white transition-colors duration-300">TikTok</span>
                         </a>
+                    </div>
+
+                    <!-- Sleek Live Webhook Pill matching BeRaver positioning -->
+                    <div class="mt-12 flex justify-center">
+                        <div class="inline-flex flex-col sm:flex-row items-center gap-2.5 sm:gap-5 px-6 py-3 rounded-3xl sm:rounded-full bg-black/75 border border-white/15 backdrop-blur-md shadow-[0_0_24px_rgba(0,0,0,0.55)]">
+                            <div class="flex items-center gap-2.5 sm:whitespace-nowrap">
+                                <div class="w-2.5 h-2.5 rounded-full bg-brt-gold animate-pulse shadow-[0_0_10px_#FBAF33] flex-shrink-0"></div>
+                                <span class="font-heading font-bold uppercase tracking-widest text-xs text-gray-300">Live Webhook</span>
+                            </div>
+                            <div class="hidden sm:block h-4 w-px bg-white/15"></div>
+                            <div class="font-heading font-black text-base sm:text-lg text-white transition-transform duration-300 sm:whitespace-nowrap" id="brt-total-raised-container">
+                                £<span id="brt-total-raised">0</span> <span class="text-brt-gold text-sm">Raised This Year</span>
+                            </div>
+                            <div class="hidden sm:block h-4 w-px bg-white/15"></div>
+                            <div id="brt-latest-donation" class="text-xs sm:text-sm font-bold text-gray-400 transition-opacity duration-300 sm:whitespace-nowrap">
+                                Listening for Zeffy drops...
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-  <!-- Live Webhook Ticker Bar -->
-<section class="bg-black border-t border-white/10 py-4 relative z-20 overflow-hidden shadow-[0_-5px_20px_rgba(0,0,0,0.5)]">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div class="flex items-center gap-3">
-            <div class="w-3 h-3 rounded-full bg-brt-gold animate-pulse shadow-[0_0_10px_#FBAF33]"></div>
-            <span class="font-heading font-bold uppercase tracking-widest text-sm text-gray-300">Live Webhook</span>
-        </div>
-        <div class="font-heading font-black text-2xl text-white transition-transform duration-300" id="brt-total-raised-container">
-            £<span id="brt-total-raised">0</span> <span class="text-brt-gold text-lg">Raised</span>
-        </div>
-        <div id="brt-latest-donation" class="text-sm font-bold h-6 overflow-hidden transition-opacity duration-300 text-gray-400">
-            Listening for Zeffy drops...
-        </div>
-    </div>
-</section>
-
-    <footer class="bg-black py-10 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer class="bg-transparent py-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 pt-10">
             <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-6">
                 <div class="flex items-center gap-3">
                     <img src="https://brt-23f.pages.dev/media/BRTLogo.png" alt="BRT Logo" class="w-10 h-10 object-contain">
@@ -376,6 +440,7 @@ caches your custom fonts for a year, drastically speeding up load times:
             </div>
         </div>
     </footer>
+    </div><!-- /#brtBodyStage -->
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
@@ -394,15 +459,15 @@ caches your custom fonts for a year, drastically speeding up load times:
             });
         });
 
-        // Navbar scroll effect
+        // Navbar scroll effect (keep cohesive dark charcoal #1D1D1A translucent header)
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 20) {
-                navbar.classList.add('shadow-lg');
-                navbar.classList.replace('bg-brt-dark/95', 'bg-black/95');
+                navbar.classList.add('shadow-lg', 'border-brt-gold/20');
+                navbar.classList.remove('border-white/10');
             } else {
-                navbar.classList.remove('shadow-lg');
-                navbar.classList.replace('bg-black/95', 'bg-brt-dark/95');
+                navbar.classList.remove('shadow-lg', 'border-brt-gold/20');
+                navbar.classList.add('border-white/10');
             }
         });
 
@@ -524,23 +589,23 @@ function renderEventsCards(events, container, overrides = {}) {
             : ((event.Img && event.Img.trim() !== "") ? event.Img : 'https://placehold.co/600x400/1D1D1A/FBAF33?text=BRT+Event');
 
         const card = document.createElement('div');
-        card.className = 'bg-white/5 rounded-2xl overflow-hidden border border-white/10 flex flex-col group hover:border-brt-gold/50 transition-all duration-300 transform hover:-translate-y-2';
+        card.className = 'bg-[#242420]/85 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 flex flex-col group hover:border-brt-gold/50 transition-all duration-300 transform hover:-translate-y-2';
         
         card.innerHTML = `
-            <div class="relative h-48 overflow-hidden bg-brt-dark">
+            <div class="relative h-48 overflow-hidden bg-brt-dark/90">
                 <img src="${imgUrl}" alt="${event.Title}" 
                      decoding="async" 
                      loading="lazy" 
                      class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" 
                      onerror="this.src='https://placehold.co/600x400/1D1D1A/FBAF33?text=Event'">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#1D1D1A] to-transparent opacity-80"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#242420] to-transparent opacity-80"></div>
                 <div class="absolute bottom-4 left-4">
                     <span class="bg-brt-gold text-brt-dark font-heading font-bold text-xs uppercase px-3 py-1 rounded-full shadow-md">
                         Upcoming
                     </span>
                 </div>
             </div>
-            <div class="p-6 flex-grow flex flex-col justify-between bg-brt-dark">
+            <div class="p-6 flex-grow flex flex-col justify-between bg-transparent">
                 <div>
                     <h3 class="font-heading font-extrabold text-xl text-white mb-3 line-clamp-2 leading-tight">${event.Title}</h3>
                     <div class="flex items-start gap-3 mb-2 text-gray-400">
@@ -631,6 +696,165 @@ document.addEventListener('DOMContentLoaded', () => {
     // Poll every 5 seconds
     setInterval(pollWebhookFeed, 5000);
     pollWebhookFeed();
+
+    // --- Rolling & Pulsing Round Table Gold Dot-Mesh Wave ---
+    (function initBrtMeshWave() {
+        const stage = document.getElementById('brtBodyStage');
+        const stickyBox = stage ? stage.querySelector('.brt-mesh-sticky') : null;
+        const canvas = document.getElementById('brtMeshCanvas');
+        if (!stage || !stickyBox || !canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let rafId = null;
+        let isVisible = true;
+        let startTs = null;
+
+        const GOLD_PALETTE = [
+            [251, 175, 51],   // BRT Gold (#FBAF33)
+            [217, 119, 6],    // Deep Amber (#D97706)
+            [253, 230, 138],  // Warm Champagne (#FDE68A)
+            [180, 83, 9]      // Burnished Bronze (#B45309)
+        ];
+
+        function resize() {
+            const rect = stickyBox.getBoundingClientRect();
+            width = Math.max(1, Math.floor(rect.width));
+            height = Math.max(1, Math.floor(rect.height));
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawFrame(nowMs) {
+            if (startTs === null) startTs = nowMs;
+            const scrollY = window.scrollY || window.pageYOffset || 0;
+            const scrollShift = scrollY * 0.00075;
+            const t = (reducedMotion ? 2.4 : (nowMs - startTs) * 0.00058) + scrollShift;
+            // Subtle breathing pulse over time
+            const breath = reducedMotion ? 0.5 : (0.5 + 0.5 * Math.sin((nowMs - startTs) * 0.0011));
+            ctx.clearRect(0, 0, width, height);
+
+            const spacing = width < 640 ? 12 : 14;
+            const cols = Math.ceil(width / spacing) + 3;
+            const rows = Math.ceil(height / spacing) + 3;
+
+            for (let r = -1; r < rows; r++) {
+                const baseY = r * spacing;
+                const ny = baseY / Math.max(1, height);
+
+                for (let c = -1; c < cols; c++) {
+                    const baseX = c * spacing;
+                    const nx = baseX / Math.max(1, width);
+
+                    // Travelling wave + radial pulse across the grid
+                    const wave1 = Math.sin(nx * 5.0 - ny * 3.0 - t * 1.45);
+                    const wave2 = Math.cos(nx * 3.3 + ny * 4.5 - t * 1.05 + wave1 * 0.65);
+                    const wave3 = Math.sin((nx + ny) * 6.2 - t * 1.85);
+                    const elevation = (wave1 * 0.5 + wave2 * 0.35 + wave3 * 0.15);
+
+                    const leftWing = Math.exp(-Math.pow((nx - 0.08) / 0.25, 2));
+                    const rightWing = Math.exp(-Math.pow((nx - 0.92) / 0.25, 2));
+                    const bottomSweep = Math.exp(-Math.pow((ny - 0.85) / 0.28, 2));
+                    const perimeterGlow = Math.max(leftWing, rightWing, bottomSweep * 0.45);
+
+                    // Keep gentle gold pulse behind Hero & margins, quiet down central cards corridor
+                    const dxC = (nx - 0.5) / 0.34;
+                    const dyC = (ny - 0.48) / 0.44;
+                    const centerQuiet = Math.min(1, Math.max(0.16, (dxC * dxC + dyC * dyC) * 0.72));
+
+                    const ridge = Math.max(0, (elevation + 0.38) / 1.38);
+                    const intensity = Math.pow(ridge, 1.28) * (0.38 + 0.92 * perimeterGlow) * centerQuiet * (0.86 + 0.22 * breath);
+                    const alpha = Math.min(0.84, intensity * 0.78);
+                    if (alpha < 0.035) continue;
+
+                    const dx = wave2 * 3.8 + wave1 * 2.2;
+                    const dy = elevation * 7.0 - wave3 * 2.0;
+                    const px = baseX + dx;
+                    const py = baseY + dy;
+
+                    const phase = ((c * 1.6 + r * 0.9) * 0.35 + elevation * 1.1 + t * 0.45);
+                    const idxA = Math.abs(Math.floor(phase)) % GOLD_PALETTE.length;
+                    const idxB = (idxA + 1) % GOLD_PALETTE.length;
+                    const mix = phase - Math.floor(phase);
+                    const colA = GOLD_PALETTE[idxA];
+                    const colB = GOLD_PALETTE[idxB];
+                    let cr = Math.round(colA[0] + (colB[0] - colA[0]) * mix);
+                    let cg = Math.round(colA[1] + (colB[1] - colA[1]) * mix);
+                    let cb = Math.round(colA[2] + (colB[2] - colA[2]) * mix);
+
+                    const sheen = Math.max(0, ridge - 0.65) * 1.15;
+                    if (sheen > 0) {
+                        cr = Math.min(255, Math.round(cr + (255 - cr) * sheen * 0.35));
+                        cg = Math.min(255, Math.round(cg + (255 - cg) * sheen * 0.35));
+                        cb = Math.min(255, Math.round(cb + (255 - cb) * sheen * 0.35));
+                    }
+
+                    const radius = 0.85 + ridge * 1.35 + (breath * 0.22 * ridge);
+                    ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.arc(px, py, radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function tick(now) {
+            drawFrame(now);
+            if (!reducedMotion && isVisible) {
+                rafId = window.requestAnimationFrame(tick);
+            } else {
+                rafId = null;
+            }
+        }
+
+        function startLoop() {
+            if (reducedMotion) {
+                drawFrame(performance.now());
+                return;
+            }
+            if (rafId === null && isVisible) {
+                rafId = window.requestAnimationFrame(tick);
+            }
+        }
+
+        function stopLoop() {
+            if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        }
+
+        resize();
+        if ('ResizeObserver' in window) {
+            const ro = new ResizeObserver(() => {
+                resize();
+                if (reducedMotion || !isVisible) drawFrame(performance.now());
+            });
+            ro.observe(stickyBox);
+        } else {
+            window.addEventListener('resize', resize);
+        }
+
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+                if (isVisible) startLoop();
+                else stopLoop();
+            }, { threshold: 0.01 });
+            io.observe(stage);
+        } else {
+            startLoop();
+        }
+
+        drawFrame(performance.now());
+        startLoop();
+    })();
 </script>
   
 </body>
